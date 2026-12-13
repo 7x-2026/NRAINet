@@ -1,0 +1,226 @@
+[
+  {
+    "file": "src/agents/__init__.py",
+    "release_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "file": "src/agents/response_context.py",
+    "release_sha256": "45dc34a7a0a45591b9caeacfc488938abd0e1c30c60c524a12cef6a279f89b53"
+  },
+  {
+    "file": "src/agents/team.py",
+    "release_sha256": "7e96b767072c7fb8c1e8c9338296f8d18ebc99dfef78817569980a388acff8a8"
+  },
+  {
+    "file": "src/agents/tool_agent.py",
+    "release_sha256": "cfc4a205dbb0672602d2deff6e0064543d2210e01c2388b3549d931ba8679371"
+  },
+  {
+    "file": "src/agents/trajectory.py",
+    "release_sha256": "f18f63bc7c0caf712f78ef3f269e9ef0cefdcbe546d542a0d0722a5e6ebff831"
+  },
+  {
+    "file": "src/experiments/__init__.py",
+    "release_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "file": "src/experiments/batch_worker.py",
+    "release_sha256": "505b203a533f0959c6975015496bdd5f5d69af8bd269dd962808ab7ec6653915"
+  },
+  {
+    "file": "src/experiments/case_worker.py",
+    "release_sha256": "f111135f15582cb260d624d30e9e9a484a62f9d1d222411e050463a42accdb2b"
+  },
+  {
+    "file": "src/experiments/run_integrity.py",
+    "release_sha256": "12c256cece4072f65c9b47d13350873aa3e096888c4af12ebd8ccbe7504e3a33"
+  },
+  {
+    "file": "src/language_models/__init__.py",
+    "release_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "file": "src/language_models/call_audit.py",
+    "release_sha256": "4ec19e37612643662dde60993f2a4c27d4328f5deb6f5715fb1b792243c2dab6"
+  },
+  {
+    "file": "src/language_models/call_journal.py",
+    "release_sha256": "db76485a958ca4352826e1b58c68d4edd6e266042d379ea0b4280e53320fe2b7"
+  },
+  {
+    "file": "src/language_models/chat_client.py",
+    "release_sha256": "4e194543ba96a5ac4e03275cdbc584e66ac120b0f2f4f4cd7f29fc2762feb75f"
+  },
+  {
+    "file": "src/language_models/endpoint_lease.py",
+    "release_sha256": "b90ddeb179f7cc3d97156c7e82d8466f6dec8d4b5edb14a4ed419c8356d32471"
+  },
+  {
+    "file": "src/language_models/managed_chat.py",
+    "release_sha256": "ca120139f8c6a83403d8cb6b105d9dd480e8c88218597e44e7b0fc132e216f14"
+  },
+  {
+    "file": "src/language_models/profiles.py",
+    "release_sha256": "a86af9ee3f9de48302113737bdb63c262ceb460b5ee4818a096bf8f10c1d153f"
+  },
+  {
+    "file": "src/language_models/request_tracking.py",
+    "release_sha256": "c7ccefe4bfc6dc0336ff5035e179e4371d2b7feaad475b8e3f97359013dbd92a"
+  },
+  {
+    "file": "src/language_models/transport.py",
+    "release_sha256": "7ea9c2b096fe0a92daa74a2b07ea97484a681007cb262f9df4243b351ed78b0b"
+  },
+  {
+    "file": "src/language_models/usage_metrics.py",
+    "release_sha256": "9bc3b59e25f5aa28832baa2e15c5c921c875e97a1dadc476b7b75db07de9f845"
+  },
+  {
+    "file": "src/network/__init__.py",
+    "release_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "file": "src/network/cases.py",
+    "release_sha256": "5584a8e85e14b175f1da2575dbedcbec86d5ac7687c11c6cf103708acc8c94c5"
+  },
+  {
+    "file": "src/network/dispatch/__init__.py",
+    "release_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "file": "src/network/dispatch/dispatcher.py",
+    "release_sha256": "c7aa5bf07a6f2254b52fdef33838c4b4fdf2b97af1b2b01512b9741f46989a14"
+  },
+  {
+    "file": "src/network/dispatch/evidence_routing.py",
+    "release_sha256": "184b42cf9f005e6a763c9d49d62a93003b40d55acba3b689fe6f9c72ed8c8fd2"
+  },
+  {
+    "file": "src/network/dispatch/evidence_state.py",
+    "release_sha256": "5613c66215ed2c3f86c2a1d9344eb1ee96a3d5b3f4274c12046149ed3dab7414"
+  },
+  {
+    "file": "src/network/dispatch/intent_review.py",
+    "release_sha256": "e87499883622137c56e9754bb587599704f9a33d2bc0863b6916f677e487a7d0"
+  },
+  {
+    "file": "src/network/dispatch/obligations.py",
+    "release_sha256": "271dabd3639bf6c66660f585dd0b58b42ce6c09c572e1795d5d714f3944add2b"
+  },
+  {
+    "file": "src/network/dispatch/scheduler.py",
+    "release_sha256": "c343fc72700d8b9e86125339869568270fe2621637e9b264819633481be520b5"
+  },
+  {
+    "file": "src/network/dispatch/source_review.py",
+    "release_sha256": "09bca5bf41a40b2b71baf2954a7c1b226afdfb448acc14f73ed5af3b11357358"
+  },
+  {
+    "file": "src/network/dispatch/user_updates.py",
+    "release_sha256": "4cd7fbd46c1ebd18f541740e0a75698091ddfc5f8ddda378b1b05dcb77801aed"
+  },
+  {
+    "file": "src/network/intent/__init__.py",
+    "release_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "file": "src/network/intent/compiled_interface.py",
+    "release_sha256": "10988dd8c0a1b8f6a0635dc982e8bb069062aef55a6011d62eaf5473550dc40a"
+  },
+  {
+    "file": "src/network/intent/compiler.py",
+    "release_sha256": "f0b2ab81be69ac9e1768907edf5c0e16a9af9a7b6318590fcef87275da30c6a3"
+  },
+  {
+    "file": "src/network/intent/endpoint_roles.py",
+    "release_sha256": "4c881031e0aca4e9b0f21ec1bc6c85b4b0af44f0de3c83977ba0a47a12eaf0d5"
+  },
+  {
+    "file": "src/network/intent/prompt.py",
+    "release_sha256": "eaa3441f112f43062620fb48e4c76ba21b11d41c8a53475e5d76d67e47d65631"
+  },
+  {
+    "file": "src/network/intent/response_protocol.py",
+    "release_sha256": "40583348ce125632f5a4d626aa2dfd801345fadcf14d4557a5bbcfc9f62f8193"
+  },
+  {
+    "file": "src/network/intent/schema.py",
+    "release_sha256": "f4fd2b596314eb12b368dc0e6574a2453dc3dd0f8ef150b9dd1e2c8ffcc5fe0d"
+  },
+  {
+    "file": "src/network/intent/scope_compiler.py",
+    "release_sha256": "dbfccf5968bd25b30f5adf639ee3fc9804fd0894db01b40e854fe0b153921934"
+  },
+  {
+    "file": "src/network/roles.py",
+    "release_sha256": "f74fffd7638471f2b5f93a61a37c033abfc34826625aec85b4c12de182e38f26"
+  },
+  {
+    "file": "src/network/source_evidence.py",
+    "release_sha256": "37691eba60773a947b618201a2edfafc690ef6f7d8ac25e4a5dffea21fd03adc"
+  },
+  {
+    "file": "src/network/source_text.py",
+    "release_sha256": "8a90d875690b106fa779c27aebdfc9813ce53f63cb40d1b0e3f2aa8394559063"
+  },
+  {
+    "file": "src/network/verification/__init__.py",
+    "release_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "file": "src/network/verification/joint_feasibility.py",
+    "release_sha256": "148d01b1cfd9bae04dc1a4be4d1adc10006cbfe5e76dd1b34db8df5d23737e22"
+  },
+  {
+    "file": "src/network/verification/ledger.py",
+    "release_sha256": "bae8697d9118f66c6df1d568f7b6a4e9361d09966cc618992aff7cef03abf263"
+  },
+  {
+    "file": "src/network/verification/rules.py",
+    "release_sha256": "f22116d4c5fcbfd25c6e97385626ac097dd6fa0fa9d1fd68bb10cd78d205669e"
+  },
+  {
+    "file": "src/network/verification/tools.py",
+    "release_sha256": "89e4011e17b770194ce2a0c3a6e0489f5a88acb849f4bee43f9074bb73399448"
+  },
+  {
+    "file": "src/network/workflow/__init__.py",
+    "release_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "file": "src/network/workflow/case_runner.py",
+    "release_sha256": "20901c57bf9e3deed17048fb1715093ca66bd16da9f44982524b37ab069353c2"
+  },
+  {
+    "file": "src/network/workflow/component_setup.py",
+    "release_sha256": "eb056caea26ed2ecb637069d74b9fd0f57a45a8aa03ba749ba2574fd170966af"
+  },
+  {
+    "file": "src/network/workflow/member_responses.py",
+    "release_sha256": "6a35435e5061c7309ef7cf056064c19cf1ed8becc7153553c2e56ec3cc0701b3"
+  },
+  {
+    "file": "src/network/workflow/prediction.py",
+    "release_sha256": "d90f616a7da4bb28816401f7e6116c9b3a8e2852e552c9a4093955394ff8385c"
+  },
+  {
+    "file": "src/network/workflow/scripted_replay.py",
+    "release_sha256": "9a169240124f680077651aeecd498909ac19f32e3afe8005c553fcbf7aaf8f8a"
+  },
+  {
+    "file": "src/network/workflow/team_prompts.py",
+    "release_sha256": "5401718700138e3b28cb96d866607c3cd38a16ee6418c17d20ea51a92161db5f"
+  },
+  {
+    "file": "src/scoring/__init__.py",
+    "release_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "file": "src/scoring/fixed_metrics_v1.py",
+    "release_sha256": "8162344a53ad4f9e4060521a272202ce46c1a7905722ebfb2ab346a8b46a0d96"
+  },
+  {
+    "file": "src/scoring/network_metrics.py",
+    "release_sha256": "184ef40a9a743a80c12ed2246dc94766534c06303cb61daaab10df1d8626ef58"
+  }
+]

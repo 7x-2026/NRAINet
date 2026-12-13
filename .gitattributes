@@ -1,0 +1,3 @@
+# Preserve exact source and dataset bytes for run_identity and provenance hashes.
+# This project already contains both CRLF and LF files; do not normalize them.
+* -text

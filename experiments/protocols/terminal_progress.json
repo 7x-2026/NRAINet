@@ -1,0 +1,24 @@
+{
+  "protocol": "terminal-progress-v1",
+  "confirmed_on": "2026-11-26",
+  "metric_protocol": "evaluation-nine-metrics-v1",
+  "mode": "foreground_local_terminal",
+  "progress_unit": "case; this is inference evaluation, not training epochs",
+  "loss": "not_applicable; no training loss exists in this experiment",
+  "refresh_seconds": 2,
+  "plain_output_heartbeat_seconds": 10,
+  "running_display": ["finished/assigned", "normal_completed", "failed", "active_case", "active_case_elapsed", "group_elapsed", "estimated_remaining_time", "transport_error_counts"],
+  "prefix_diagnostics": {
+    "label": "DIAGNOSTIC: completed prefix only, NOT final scores",
+    "authorization": "用户要求本地终端可见过程和阶段指标；过程诊断与正式报告分开。",
+    "metrics": ["accuracy", "precision", "recall", "f1", "tsr", "fer"],
+    "normal_completion": "运行中仅报告normal_completed/assigned进度，NCR显示pending；不将normal/finished冒充NCR。",
+    "missing_reference": "N/A when the relevant reference denominator is zero",
+    "not_a_report": "No final comparison or completed status until all groups and native identity checks pass."
+  },
+  "stopped_or_legacy_batch": "Read-only progress and stop reason only; no retroactive nine-metric scoring or final scores.",
+  "output_policy": "Preserve native per-group logs; worker progress snapshots and append-only per-case diagnostic rows belong to the new dated batch.",
+  "cancellation": "Ctrl+C in the foreground runner stops managed experiment children; Ctrl+C in a separate read-only watcher only closes the watcher.",
+  "demo": "Synthetic in-memory progress, visibly marked OFFLINE DEMO; no model, config credentials, batch creation or real scores.",
+  "source": "Independent branch research/h2-five-100-terminal-v1; frozen historical implementations stay unchanged."
+}

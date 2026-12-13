@@ -1,0 +1,12 @@
+/outputs/
+/.idea/
+/.venv/
+/.pytest_cache/
+__pycache__/
+*.py[cod]
+.DS_Store
+.env
+.env.*
+/config/llm.*.local.ini
+/config/llm.deepseek-flash.ini
+/config/llm.local.ini

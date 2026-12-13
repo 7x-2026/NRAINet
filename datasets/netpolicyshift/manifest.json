@@ -1,0 +1,68 @@
+{
+  "dataset": "NetConfEval v0.2",
+  "schema_version": "network-intent-v2",
+  "decision_protocol": "network-decision-v2",
+  "generation_seed": 20261208,
+  "count": 1000,
+  "sha256": "e4664c35ce948b7e17a33f2a301cb0858f121522cc49a95f71a42fdbe3122578",
+  "source": "NetConfEval v0.1",
+  "source_count": 1000,
+  "source_sha256": "d832c89186c3dcd5288b093e6e0f6d824abd77afe3c5974b660a56fd4b631576",
+  "update_counts": {
+    "0": 300,
+    "1": 500,
+    "2": 200
+  },
+  "event_types": {
+    "intent": 250,
+    "intent-intent": 50,
+    "environment": 250,
+    "static": 300,
+    "environment-intent": 50,
+    "intent-environment": 50,
+    "environment-environment": 50
+  },
+  "splits": {
+    "test": 800,
+    "dev": 200
+  },
+  "behaviors": {
+    "EXECUTE": 412,
+    "REQUEST_CLARIFICATION": 244,
+    "BLOCK": 344
+  },
+  "strata": {
+    "0": {
+      "splits": {
+        "test": 240,
+        "dev": 60
+      },
+      "joint_controls": {
+        "joint-infeasible": 30,
+        "joint-feasible": 30
+      }
+    },
+    "1": {
+      "splits": {
+        "test": 400,
+        "dev": 100
+      },
+      "joint_controls": {
+        "joint-feasible": 50,
+        "joint-infeasible": 50
+      }
+    },
+    "2": {
+      "splits": {
+        "test": 160,
+        "dev": 40
+      },
+      "joint_controls": {
+        "joint-infeasible": 20,
+        "joint-feasible": 20
+      }
+    }
+  },
+  "human_reviewed": false,
+  "formal_release_eligible": false
+}

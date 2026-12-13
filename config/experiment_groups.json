@@ -1,0 +1,59 @@
+{
+  "B000": {
+    "label": "纯基线",
+    "h1": "off",
+    "h2": "off",
+    "h2_impl": "original",
+    "h3": "off"
+  },
+  "B000_MinimalV2": {
+    "label": "基线＋最小格式 v2",
+    "h1": "off",
+    "h2": "off",
+    "h2_impl": "original",
+    "h3": "off",
+    "minimal_network_format_v2": true
+  },
+  "B100_MinimalV2_SCICv2": {
+    "label": "最小格式 v2＋SCIC v2",
+    "h1": "on",
+    "intent_impl": "scope-compiler-v2",
+    "intent_interface": "compiled-v3",
+    "intent_consistency": "off",
+    "intent_repair_limit": 0,
+    "h2": "off",
+    "h2_impl": "original",
+    "h3": "off",
+    "minimal_network_format_v2": true
+  },
+  "B010_MinimalV2_H2_27": {
+    "label": "最小格式 v2＋H2.7",
+    "h1": "off",
+    "h2": "on",
+    "h2_impl": "frontier-2.7",
+    "h3": "off",
+    "minimal_network_format_v2": true
+  },
+  "B001_MinimalV2_How35": {
+    "label": "最小格式 v2＋H3.5",
+    "h1": "off",
+    "h2": "off",
+    "h2_impl": "original",
+    "h3": "on",
+    "h3_impl": "joint-evidence-3.5",
+    "minimal_network_format_v2": true
+  },
+  "B111_SCICv2_H2_27_How35": {
+    "label": "最小格式 v2＋SCIC v2＋H2.7＋H3.5",
+    "h1": "on",
+    "intent_impl": "scope-compiler-v2",
+    "intent_interface": "compiled-v3",
+    "intent_consistency": "off",
+    "intent_repair_limit": 0,
+    "h2": "on",
+    "h2_impl": "frontier-2.7",
+    "h3": "on",
+    "h3_impl": "joint-evidence-3.5",
+    "minimal_network_format_v2": true
+  }
+}

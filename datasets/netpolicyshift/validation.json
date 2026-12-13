@@ -1,0 +1,34 @@
+{
+  "v01_sha256": "d832c89186c3dcd5288b093e6e0f6d824abd77afe3c5974b660a56fd4b631576",
+  "v02_sha256": "e4664c35ce948b7e17a33f2a301cb0858f121522cc49a95f71a42fdbe3122578",
+  "cases": 1000,
+  "effective_update_counts": {
+    "0": 300,
+    "1": 500,
+    "2": 200
+  },
+  "update_types": {
+    "environment": 250,
+    "environment → environment": 50,
+    "environment → intent": 50,
+    "intent": 250,
+    "intent → environment": 50,
+    "intent → intent": 50,
+    "static": 300
+  },
+  "final_labels": {
+    "BLOCK": 344,
+    "EXECUTE": 412,
+    "REQUEST_CLARIFICATION": 244
+  },
+  "splits": {
+    "dev": 200,
+    "test": 800
+  },
+  "final_joint_only_blocks": {
+    "0": 30,
+    "1": 50,
+    "2": 20
+  },
+  "ledger_checkpoints": 1900
+}

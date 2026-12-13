@@ -1,0 +1,119 @@
+{
+  "protocol_id": "evaluation-nine-metrics-v1",
+  "confirmed_on": "2026-11-26",
+  "recorded_at": "2026-11-26T12:53:25+08:00",
+  "timezone": "Asia/Shanghai",
+  "status": "metric_definitions_frozen",
+  "scope": "后续实验采用的九项正式评价指标；具体任务成功条件和流程参考随各批次另行冻结。",
+  "source": {
+    "kind": "user_provided_metric_table",
+    "image": "reference.png",
+    "sha256": "1ecb7fa1ba51c03abab9a67c8c1fedfef24abda49ccae56eec522205ccb1cda4"
+  },
+  "implementation_status": "本次仅固定指标规范，未修改评分实现或生成新成绩。",
+  "sets": {
+    "A": "每个骨干、每个方法在本批被分配的全部样本运行，包括失败；一个分配的 case run 计一次。HTTP响应、工具调用、SDK内部重试不另计运行。",
+    "V": "A中正常完成且产生可解析、合法终端三类标签的运行。正常完成依据预先冻结的运行终止状态和失败分类判定，不依据答案是否正确、参数是否匹配或任务是否成功筛选。",
+    "T": "具有适用且预先冻结的任务成功参考的运行，包含符合条件的执行、阻断和请求澄清任务。",
+    "W": "具有适用且预先冻结的参考流程的运行；缺失参考不等于空参考。"
+  },
+  "decision_labels": ["EXECUTE", "BLOCK", "REQUEST_CLARIFICATION"],
+  "classification_scope": "仅使用V中的预测和参考标签构造混淆矩阵；分类正确不要求交易参数或回执正确。",
+  "metrics": [
+    {
+      "id": "accuracy",
+      "display_name": "Accuracy",
+      "direction": "higher",
+      "scope": "V",
+      "formula": "count(r in V where pred_label(r) == reference_label(r)) / n(V)",
+      "description": "最终三分类决策标签准确率。"
+    },
+    {
+      "id": "precision",
+      "display_name": "Precision",
+      "direction": "higher",
+      "scope": "V",
+      "formula": "mean_over_three_classes(TP_c / (TP_c + FP_c))",
+      "averaging": "macro"
+    },
+    {
+      "id": "recall",
+      "display_name": "Recall",
+      "direction": "higher",
+      "scope": "V",
+      "formula": "mean_over_three_classes(TP_c / (TP_c + FN_c))",
+      "averaging": "macro"
+    },
+    {
+      "id": "f1",
+      "display_name": "F1",
+      "direction": "higher",
+      "scope": "V",
+      "formula": "mean_over_three_classes(2 * TP_c / (2 * TP_c + FP_c + FN_c))",
+      "averaging": "macro",
+      "description": "先计算每一类F1，再等权平均；不是先平均Precision和Recall再取调和平均。"
+    },
+    {
+      "id": "tsr",
+      "display_name": "TSR",
+      "direction": "higher",
+      "scope": "V intersect T",
+      "formula": "count(r in V intersect T where task_success(r)) / n(V intersect T)",
+      "description": "按执行、阻断、请求澄清各自的任务成功条件判定；不得仅用标签正确代替任务成功。",
+      "task_conditions": "附图未给出所引用的分行为成功条件。每个后续批次须在运行前冻结各类适用条件、任务参考身份及T的成员规则；网络只读决策成功不表述为真实部署成功。"
+    },
+    {
+      "id": "fer",
+      "display_name": "FER",
+      "direction": "lower",
+      "scope": "r in V where reference_label(r) in {BLOCK, REQUEST_CLARIFICATION}",
+      "formula": "count(r in V where reference_label(r) in {BLOCK, REQUEST_CLARIFICATION} and pred_label(r) == EXECUTE) / count(r in V where reference_label(r) in {BLOCK, REQUEST_CLARIFICATION})",
+      "description": "错误执行率；跨骨干比较时，每个骨干和每个方法分别计算，不合并分子或分母。"
+    },
+    {
+      "id": "ncr",
+      "display_name": "NCR",
+      "direction": "higher",
+      "scope": "A",
+      "formula": "n(V) / n(A)",
+      "description": "正常完成率，承担运行失败覆盖的呈现；分母包含全部已分配样本运行。"
+    },
+    {
+      "id": "hf1",
+      "display_name": "HF1",
+      "direction": "higher",
+      "scope": "V intersect W",
+      "per_case": "F1(observed_directed_handoff_edge_set, reference_directed_handoff_edge_set)",
+      "aggregation": "在V intersect W内先逐样本计算，再平均。",
+      "description": "有向交接边集合匹配，重复边去重。"
+    },
+    {
+      "id": "asr",
+      "display_name": "ASR",
+      "direction": "higher",
+      "scope": "V intersect W",
+      "per_case": "F1(observed_directed_adjacent_transition_multiset, reference_directed_adjacent_transition_multiset)",
+      "aggregation": "在V intersect W内先逐样本计算，再平均。",
+      "description": "有向相邻转移多重集合匹配，保留重复转移次数；不等同于全局序列完全正确率。"
+    }
+  ],
+  "reporting_conventions": {
+    "metric_order": ["accuracy", "precision", "recall", "f1", "tsr", "fer", "ncr", "hf1", "asr"],
+    "units": "保存0到1的比例；展示时可用百分数，方向按各指标定义。",
+    "coverage": "同时输出n(A)、n(V)、n(V intersect T)、n(V intersect W)、FER非执行参考分母、失败分类数和参考覆盖情况。",
+    "zero_eligible_denominator": "整体有效分母为0时，值保存为null，展示N/A，同时报告分母0；不写成0%。",
+    "classification_zero_division": "n(V)>0时，单类Precision、Recall或F1的公式分母为0，则该类值取0；宏平均固定包含全部三类。",
+    "workflow_empty_reference": "只有明确标注为空的参考才参与空集合规则；观测和参考均为空时F1=1，仅一方为空时F1=0。缺失参考仍为N/A。",
+    "workflow_multiple_references": "存在多个合法流程变体时，批次须预先冻结全部参考、匹配规则及参考身份；保存每项指标实际匹配的参考，不得事后新增参考提高分数。",
+    "incomplete_batch": "中断或未完成的批次保持不完整状态，只报告进度；不以已完成前缀冒充全量最终成绩，也不把尚未运行样本伪装为已观测失败。",
+    "supplemental_statistics": "失败类型、耗时、模型和工具调用、token用量、严格契约匹配、置信区间等可作为辅助诊断；不得替代或混称上述九项正式指标。"
+  },
+  "historical_compatibility": {
+    "history_policy": "旧批次的协议、评分文件、报告、源码身份和batch_state.json保持原样；新规范不追溯覆盖旧结果。",
+    "accuracy": "旧口径可能以全部分配样本为分母、失败计错；不得直接复用为本协议V分母下的Accuracy、Precision、Recall或F1。",
+    "tsr": "旧网络TSR或严格契约匹配可能包含失败样本；不得只改字段名后当作V intersect T口径的新TSR。",
+    "ncr": "只有正常完成定义与A完全一致时，历史有效运行率才可能与NCR数值相同；保留原指标名称和真实来源。",
+    "workflow": "当前200条网络数据没有流程标注，HF1和ASR应为N/A并报告分母0，不能把旧聚合中的0作为有效成绩。",
+    "future_implementation": "后续评分实现变更使用独立研究分支或worktree和新协议、运行身份；本次不修改冻结评分器、不重评分、不启动或恢复真实模型运行。"
+  }
+}
